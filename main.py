@@ -17,6 +17,11 @@ SENTENCE = (
 
 
 def main():
+    # Gate check, same rule as the bounty scorer: 1-180 UTF-8 characters,
+    # not only whitespace, exactly one sentence.
+    text = SENTENCE.strip()
+    assert 1 <= len(text) <= 180, f"sentence is {len(text)} chars, must be 1-180"
+    assert text.count(".") == 1 and text.endswith("."), "must be one sentence"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
